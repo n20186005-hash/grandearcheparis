@@ -55,6 +55,17 @@ export default function TopicView({
           <section key={i}>
             <h2 className="text-xl font-semibold">{section.heading}</h2>
             <p className="mt-2 leading-relaxed">{section.body}</p>
+            {section.target && section.label && (
+              <a
+                className="mt-2 inline-block text-sm underline"
+                style={{ color: 'var(--accent)' }}
+                href={section.target === 'ratp'
+                  ? 'https://www.ratp.fr/services/etat-equipement/rer/a/ITIV_IDFM_C01742_A_-618816847/ART_IDFM_470549'
+                  : topicPath(locale, section.target)}
+              >
+                {section.label}
+              </a>
+            )}
           </section>
         ))}
       </div>

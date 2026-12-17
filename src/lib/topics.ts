@@ -10,7 +10,7 @@ export interface TopicContent {
   metaTitle: string;
   metaDescription: string;
   intro: string;
-  sections: { heading: string; body: string }[];
+  sections: { heading: string; body: string; label?: string; target?: TopicKey | 'ratp' }[];
   faq: { q: string; a: string }[];
 }
 
@@ -31,194 +31,226 @@ export const TOPICS: Topic[] = [
     },
     content: {
       zh: {
-        title: '如何参观拉德芳斯大拱门',
-        metaTitle: '参观拉德芳斯大拱门：外部免费、广场与拍照攻略',
-        metaDescription:
-          '拉德芳斯大拱门怎么参观？外部与拉德芳斯广场免费开放，屋顶观景台自 2023 年 4 月起关闭。本文说明可看区域、最佳拍照时间与交通。',
-        intro:
-          '拉德芳斯大拱门（La Grande Arche de la Défense）是一座高 110 米的白色大理石“中空”立方体，矗立于巴黎西郊拉德芳斯商务区。它免费对公众开放——你不需要门票，也无需预约，即可从外部与周边广场自由欣赏这座现代建筑杰作。',
+        title: "巴黎拉德芳斯大拱门怎么逛",
+        metaTitle: "巴黎拉德芳斯大拱门｜免费广场、台阶与电梯",
+        metaDescription: "到 La Défense 看大拱门，坐哪站下车？从广场拍全景无需爬台阶。查车站电梯、屋顶限制，以及去巴黎凯旋门该选哪一站。",
+        intro: "在巴黎西郊的拉德芳斯（La Défense），从车站走到 Parvis 广场就能免费看到大拱门全貌。想拍下整个方框，先在广场停一停。走到台阶脚下，反而很难把两边都拍进去。",
         sections: [
           {
-            heading: '位置与到达',
-            body: '大拱门位于上塞纳省皮托市（Puteaux），地址 1 Parv. de la Défense, 92800。最便捷的方式是搭乘地铁 1 号线或 RER A 线至 La Défense – Grande Arche 站，出站穿过拉德芳斯广场步行即达。',
+            heading: "从车站找广场",
+            body: "坐地铁 1 号线或 RER A 到 La Défense（Grande Arche），跟着 Parvis 标识走。地图搜索 1 Parvis de La Défense, Puteaux。地铁另有一站叫 Esplanade de La Défense，离大拱门更远。",
+            label: "从巴黎前往大拱门的交通指南",
+            target: "getting-there",
           },
           {
-            heading: '免费可看的区域',
-            body: '纪念碑外观、拉德芳斯广场（esplanade）与公共空间均可免费参观。从中庭向东望去，洁白的镂空“窗框”正好框住历史轴线——远处的凯旋门、香榭丽舍大街与卢浮宫依次排列。',
+            heading: "要不要上台阶？",
+            body: "推婴儿车或使用轮椅，可以留在广场正面看外观。若现场允许上台阶，登上几级后转身朝巴黎方向看，沿历史轴线寻找远处的凯旋门。遇到围栏就沿开放的步道绕行。",
           },
           {
-            heading: '屋顶观景台已关闭',
-            body: '屋顶平台（Le Toit）自 2023 年 4 月起已对公众永久关闭，顶部不再提供付费参观、展览或登顶活动。请勿为“登顶”而来；把行程安排在地面广场与建筑外观上。',
+            heading: "从站台到广场的电梯",
+            body: "搭 RER A 时，先查所乘方向的站台电梯，再查站厅到广场的“Salle d’échange – Parvis Sortie A”。两段设备分开列出。若有停运，出站前向站员询问替代路线。",
+            label: "查 La Défense 站电梯实时状态（RATP）",
+            target: "ratp",
           },
           {
-            heading: '最佳拍照时间',
-            body: '清晨与黄昏光线最柔和，白色大理石立面在日落时分尤为出片。工作日人少，适合拍摄纯净的建筑几何线条与广场全景。',
+            heading: "屋顶和办公入口",
+            body: "屋顶观景台 Le Toit 目前不对公众开放。旧照片中的观景电梯与车站电梯用途不同。两侧办公楼的门厅也不能作为登顶通道。",
+            label: "查看屋顶关闭与门票说明",
+            target: "rooftop-closed",
           },
         ],
         faq: [
           {
-            q: '参观拉德芳斯大拱门需要门票吗？',
-            a: '不需要。纪念碑外观、拉德芳斯广场与公共空间均免费开放。屋顶观景台自 2023 年 4 月起已关闭，因此也没有任何登顶门票可购买。',
+            q: "只看大拱门要预约吗？",
+            a: "在公共广场看外观无需预约或购买建筑门票。乘车到站的费用另计。",
           },
           {
-            q: '可以在大拱门内部参观吗？',
-            a: '两翼为办公空间，不对外开放；公众可从外部广场与中庭自由欣赏建筑。透过镂空中庭，你能看到沿历史轴线排列的凯旋门与香榭丽舍大街。',
+            q: "不爬楼梯也能拍全景吗？",
+            a: "可以。面向大拱门，在广场上找能同时看见两侧底角的位置，避开出站人流。",
           },
           {
-            q: '参观大约需要多久？',
-            a: '仅外观与广场，约 30–60 分钟足够；若结合拉德芳斯现代建筑群散步，可安排半天。',
+            q: "带轮椅应查哪一段电梯？",
+            a: "到站和返程的站台可能不同。除广场电梯外，分别核对两个方向的站台设备。",
+          },
+          {
+            q: "上了室外台阶能到屋顶吗？",
+            a: "不能。室外台阶只改变看广场的高度，屋顶没有开放的游客通道。",
+          },
+          {
+            q: "想看香榭丽舍大街的凯旋门，该在哪里下车？",
+            a: "选 Charles de Gaulle–Étoile。La Défense 站旁的是现代方形大拱门，两处都在地铁 1 号线和 RER A 沿线。",
+          },
+          {
+            q: "只有半小时怎么安排？",
+            a: "先在广场拍全貌，再走近看拱门内侧的结构，最后沿原路返回。赶车时先确认回站入口。",
           },
         ],
       },
       en: {
-        title: 'Visiting the Grande Arche de la Défense',
-        metaTitle:
-          'Visiting the Grande Arche de la Défense: free exterior, esplanade & photo tips',
-        metaDescription:
-          'How to visit the Grande Arche de la Défense: the exterior and esplanade are free, the rooftop has been closed since 2023. Directions, what you can see and the best time to go.',
-        intro:
-          'The Grande Arche de la Défense (La Grande Arche) is a 110-metre white-marble hollow cube at the heart of Paris’s La Défense business district. It is free to visit — no ticket and no booking needed — and you can admire this modern masterpiece from outside and across the surrounding esplanade.',
+        title: "Visiting the Grande Arche at La Défense, Paris",
+        metaTitle: "La Défense, Paris | Grande Arche steps, lifts and free views",
+        metaDescription: "See the Grande Arche from the free public plaza. Find the right Métro stop, check lifts from the RER A platform and see why the steps won’t take you to the roof.",
+        intro: "At La Défense, just west of Paris, the best place to fit the whole Grande Arche into a photo is out on the Parvis. Pause there before walking up to the steps. The closer you get, the harder it is to keep both feet of the arch in the frame.",
         sections: [
           {
-            heading: 'Location & getting there',
-            body: 'The Arche stands in Puteaux (Hauts-de-Seine), at 1 Parv. de la Défense, 92800. The easiest way is Métro line 1 or RER A to La Défense – Grande Arche; cross the esplanade on foot to reach it.',
+            heading: "Finding the Parvis",
+            body: "Take Métro 1 or RER A to La Défense (Grande Arche) and follow signs for Parvis. For a map pin, use 1 Parvis de La Défense, Puteaux. Esplanade de La Défense is a separate Métro stop farther from the arch.",
+            label: "Directions from central Paris",
+            target: "getting-there",
           },
           {
-            heading: 'What you can see for free',
-            body: 'The monument’s exterior, the La Défense esplanade and the public plaza are all free to explore. From inside the hollow frame, look east: the white “window” lines up the historic axis — the Arc de Triomphe, the Champs-Élysées and the Louvre in one view.',
+            heading: "What changes if you climb the steps?",
+            body: "For a front view with a wheelchair or pushchair, stay on the plaza. If the steps are accessible, climb a few and turn back towards Paris. Look along the historic axis for the distant Arc de Triomphe. Follow the signed pedestrian route around any barriers.",
           },
           {
-            heading: 'The rooftop is closed',
-            body: 'The rooftop terrace (Le Toit) has been permanently closed to the public since April 2023. There are no paid visits, exhibitions or “summit” access at the top, so don’t plan a trip around going up.',
+            heading: "Lifts from the RER A platform",
+            body: "Check the lift for your platform direction, then look for “Salle d’échange – Parvis Sortie A” between the concourse and plaza. RATP lists these separately. If either is out of service, ask staff about a different route before leaving the station.",
+            label: "Check live lift status at La Défense on RATP",
+            target: "ratp",
           },
           {
-            heading: 'Best time for photos',
-            body: 'Early morning and dusk give the softest light, and the white marble facade glows at sunset. Weekdays are quieter, ideal for clean shots of the geometry and the full esplanade.',
+            heading: "Where the public route ends",
+            body: "The rooftop terrace, Le Toit, is closed to the public. The panoramic lifts in older photographs were for the rooftop visit. Station lifts serve a different purpose, and the office lobbies in the two legs offer no visitor route up.",
+            label: "Roof closure and ticket information",
+            target: "rooftop-closed",
           },
         ],
         faq: [
           {
-            q: 'Do I need a ticket to visit the Grande Arche?',
-            a: 'No. The exterior, the La Défense esplanade and the public plaza are free to visit. The rooftop has been closed since April 2023, so there is no summit ticket to buy either.',
+            q: "Do I need a reservation?",
+            a: "You can view the exterior from the public plaza without booking or paying admission. Transport fares are separate.",
           },
           {
-            q: 'Can I go inside the Grande Arche?',
-            a: 'The two wings are offices and are not open to the public; visitors admire the structure from the outside plaza and the hollow central frame, which frames the Arc de Triomphe and the Champs-Élysées along the historic axis.',
+            q: "Can I photograph the arch without climbing?",
+            a: "Yes. Face the arch from the Parvis and find a spot where both lower corners are visible, clear of the station exits.",
           },
           {
-            q: 'How long should I plan for a visit?',
-            a: 'The exterior and esplanade take about 30–60 minutes; allow half a day if you also walk the La Défense modern-architecture cluster.',
+            q: "Which lifts should I check for the return trip?",
+            a: "Check the concourse lift and the lift for your departing platform. The platform may differ from the one you arrived on.",
+          },
+          {
+            q: "Do the outdoor stairs lead to the roof?",
+            a: "No. They give a higher view over the plaza, but there is no public route to the roof.",
+          },
+          {
+            q: "Which stop is for the Arc de Triomphe on the Champs-Élysées?",
+            a: "Use Charles de Gaulle–Étoile. La Défense serves the modern square arch. Both stations are on Métro 1 and RER A.",
+          },
+          {
+            q: "What can I see in half an hour?",
+            a: "Start with the wide view, walk closer to study the underside of the arch, then retrace your steps. Locate the station entrance first if you have a train to catch.",
           },
         ],
       },
       fr: {
-        title: 'Visiter la Grande Arche de la Défense',
-        metaTitle:
-          'Visiter la Grande Arche de la Défense : accès gratuit, esplanade, photos et conseils',
-        metaDescription:
-          'Comment visiter la Grande Arche de la Défense gratuitement : extérieur et esplanade libres d’accès, toit fermé depuis 2023. Accès depuis Paris, ce qu’on peut voir, meilleur moment pour les photos et durée de la visite.',
-        intro:
-          'La Grande Arche de la Défense est un cube évidé de marbre blanc de 110 mètres, au cœur du quartier d’affaires de La Défense à l’ouest de Paris, sur l’axe historique qui relie le Louvre à l’Arc de Triomphe. Sa visite est gratuite — aucun billet ni réservation n’est nécessaire — et l’on peut admirer ce chef-d’œuvre de l’architecture moderne depuis l’extérieur et sur l’esplanade qui l’entoure, à toute heure et en toute saison.',
+        title: "Visiter la Grande Arche de La Défense, aux portes de Paris",
+        metaTitle: "Grande Arche de La Défense | Parvis, marches et ascenseurs",
+        metaDescription: "Où descendre pour voir la Grande Arche ? Repérez le parvis gratuit, les ascenseurs du RER A et les points de vue accessibles sans gravir les marches.",
+        intro: "À La Défense, à l’ouest de Paris, prenez le temps de regarder la Grande Arche depuis le parvis avant de rejoindre le pied des marches. C’est avec un peu de recul que vous pourrez cadrer les deux pieds de l’Arche sur la même photo.",
         sections: [
           {
-            heading: 'Localisation et accès',
-            body: 'L’Arche se situe à Puteaux (Hauts-de-Seine), 1 Parvis de la Défense, 92800, à l’ouest de Paris. Le plus simple est le métro ligne 1 ou le RER A jusqu’à La Défense – Grande Arche ; en sortant, on rejoint le monument à pied en traversant l’esplanade, en quelques minutes.',
+            heading: "De la gare au parvis",
+            body: "Prenez la ligne 1 ou le RER A jusqu’à La Défense (Grande Arche), puis suivez les panneaux « Parvis ». Sur la carte, cherchez le 1 parvis de La Défense à Puteaux. La station de métro Esplanade de La Défense est plus éloignée de l’Arche.",
+            label: "Itinéraire depuis Paris",
+            target: "getting-there",
           },
           {
-            heading: 'Ce que l’on peut voir gratuitement',
-            body: 'L’extérieur du monument, l’esplanade de La Défense et la place publique se visitent librement. Depuis le cadre évidé, regardez vers l’est : la « fenêtre » blanche encadre l’axe historique de 12 km — l’Arc de Triomphe, les Champs-Élysées et le Louvre alignés dans un même cadre.',
+            heading: "Que voit-on depuis les marches ?",
+            body: "En fauteuil ou avec une poussette, restez sur le parvis pour une vue de face. Si l’accès aux marches est libre, montez quelques degrés puis retournez-vous vers Paris. Cherchez l’Arc de Triomphe au loin sur l’axe historique. En cas de barrières, suivez le cheminement piéton indiqué.",
           },
           {
-            heading: 'Le toit (Le Toit) est fermé depuis 2023',
-            body: 'La terrasse du toit (Le Toit) est fermée au public de façon permanente depuis avril 2023. Il n’y a ni visite payante, ni exposition, ni accès « au sommet » : ne planifiez pas votre venue autour d’une montée, et concentrez la visite sur le niveau du sol.',
+            heading: "Les ascenseurs du RER A",
+            body: "Vérifiez l’ascenseur du quai selon le sens de circulation, puis celui indiqué « Salle d’échange – Parvis Sortie A ». La RATP les répertorie séparément. En cas de panne, demandez un autre itinéraire à un agent avant de quitter la gare.",
+            label: "État des ascenseurs à La Défense en direct sur le site de la RATP",
+            target: "ratp",
           },
           {
-            heading: 'L’esplanade et le cluster d’architecture moderne',
-            body: 'Autour de l’Arche, l’esplanade permet de rejoindre à pied le CNIT et le centre commercial Westfield Les Quatre Temps, ainsi que les tours emblématiques de La Défense. Les communes voisines — Puteaux, Neuilly-sur-Seine, Courbevoie et Suresnes — prolongent agréablement la balade.',
-          },
-          {
-            heading: 'Meilleur moment pour les photos',
-            body: 'Le matin tôt et la tombée de la nuit offrent la lumière la plus douce, et la façade de marbre blanc scintille au coucher du soleil. En semaine, la fréquentation est plus calme, idéal pour des clichés nets de la géométrie et de l’esplanade.',
-          },
-          {
-            heading: 'Durée et conseils pratiques',
-            body: 'Comptez 30 à 60 minutes pour l’extérieur et l’esplanade, et une demi-journée si vous ajoutez la visite du cluster d’architecture moderne. Prévoyez des chaussures confortables ; les toilettes publiques et la plupart des commodités se trouvent dans le centre commercial voisin.',
+            heading: "Où s’arrête la visite ?",
+            body: "Le Toit est fermé au public. Les ascenseurs panoramiques visibles sur les anciennes photos desservaient la terrasse. Les ascenseurs de la gare et les halls des bureaux situés dans les deux parois ne permettent pas de la rejoindre.",
+            label: "Fermeture du toit et billetterie",
+            target: "rooftop-closed",
           },
         ],
         faq: [
           {
-            q: 'Faut-il un billet pour visiter la Grande Arche ?',
-            a: 'Non. L’extérieur, l’esplanade de La Défense et la place publique se visitent gratuitement. Le toit étant fermé depuis avril 2023, il n’y a aucun billet « sommet » à acheter.',
+            q: "Faut-il réserver pour voir l’Arche ?",
+            a: "La vue depuis le parvis est gratuite et sans réservation. Le trajet en transports reste à votre charge.",
           },
           {
-            q: 'Peut-on entrer dans la Grande Arche ?',
-            a: 'Les deux ailes abritent des bureaux et ne sont pas ouvertes au public ; les visiteurs admirent l’édifice depuis la place extérieure et le cadre central évidé, qui encadre l’Arc de Triomphe et les Champs-Élysées le long de l’axe historique.',
+            q: "Peut-on photographier toute l’Arche sans monter ?",
+            a: "Oui. Sur le parvis, placez-vous face à l’Arche, assez loin pour voir les deux angles inférieurs et à l’écart des sorties de gare.",
           },
           {
-            q: 'Peut-on monter en haut de la Grande Arche ?',
-            a: 'Non. Le sommet (Le Toit) est fermé au public depuis avril 2023, et aucune visite « au sommet » n’est proposée. La visite se fait au niveau du sol et depuis l’esplanade.',
+            q: "Quels ascenseurs vérifier pour le retour ?",
+            a: "Vérifiez la liaison avec la salle d’échange et l’ascenseur du quai de départ. Le retour peut se faire sur un autre quai.",
           },
           {
-            q: 'Combien de temps faut-il prévoir pour la visite ?',
-            a: 'L’extérieur et l’esplanade demandent environ 30 à 60 minutes ; comptez une demi-journée si vous ajoutez la visite du cluster d’architecture moderne de La Défense.',
+            q: "L’escalier extérieur mène-t-il au toit ?",
+            a: "Non. Il permet de prendre de la hauteur sur le parvis, mais aucun parcours public ne mène à la terrasse.",
           },
           {
-            q: 'Le toit va-t-il rouvrir ?',
-            a: 'Aucune réouverture du toit n’est annoncée sur les canaux officiels. Renseignez-vous auprès de la mairie de Puteaux ou du département des Hauts-de-Seine pour toute évolution.',
+            q: "Où descendre pour l’Arc de Triomphe des Champs-Élysées ?",
+            a: "À Charles de Gaulle–Étoile. La Défense dessert la grande arche carrée moderne. La ligne 1 et le RER A desservent les deux gares.",
+          },
+          {
+            q: "Que faire en une demi-heure ?",
+            a: "Commencez par la vue d’ensemble, approchez-vous pour observer le dessous de l’Arche, puis revenez sur vos pas. Repérez d’abord l’entrée de la gare si vous avez un train à prendre.",
           },
         ],
       },
       es: {
-        title: 'Visitar La Grande Arche de la Défense',
-        metaTitle: 'Visitar La Grande Arche de la Défense: acceso gratuito, explanada y consejos',
-        metaDescription: 'Cómo visitar La Grande Arche de la Défense gratis: exterior y explanada de acceso libre, terraza cerrada desde 2023. Acceso desde París, qué ver, mejor momento para las fotos y duración de la visita.',
-        intro: 'La Grande Arche de la Défense es un cubo hueco de mármol blanco de 110 metros, en el corazón del distrito de negocios de La Défense, al oeste de París, sobre el eje histórico que une el Louvre con el Arco de Triunfo. Su visita es gratuita —no hace falta billete ni reserva— y se puede admirar esta obra maestra de la arquitectura moderna desde el exterior y en la explanada que la rodea, a cualquier hora y en cualquier estación.',
+        title: "Visitar la Grande Arche de La Défense, a las afueras de París",
+        metaTitle: "Grande Arche de La Défense | Plaza, escaleras y ascensores",
+        metaDescription: "Cómo ver gratis la Grande Arche desde la plaza, elegir la parada correcta y consultar los ascensores del RER A. La terraza sigue cerrada al público.",
+        intro: "En La Défense, al oeste de París, detente en la plaza del Parvis antes de acercarte a la escalinata. Desde allí tendrás distancia suficiente para incluir las dos patas de la Grande Arche en una sola foto.",
         sections: [
           {
-            heading: 'Localización y acceso',
-            body: 'La Arche se sitúa en Puteaux (Hauts-de-Seine), 1 Parvis de la Défense, 92800, al oeste de París. Lo más sencillo es el metro línea 1 o el RER A hasta La Défense – Grande Arche; al salir, se llega al monumento a pie cruzando la explanada, en pocos minutos.',
+            heading: "De la estación a la plaza",
+            body: "Toma la línea 1 de metro o el RER A hasta La Défense (Grande Arche) y sigue los carteles de «Parvis». Busca 1 Parvis de La Défense, Puteaux, en el mapa. La parada de metro Esplanade de La Défense queda más lejos del arco.",
+            label: "Cómo llegar desde el centro de París",
+            target: "getting-there",
           },
           {
-            heading: 'Qué se puede ver gratis',
-            body: 'El exterior del monumento, la explanada de La Défense y la plaza pública se visitan libremente. Desde el marco hueco, mira hacia el este: la ventana blanca enmarca el eje histórico de 12 km —el Arco de Triunfo, los Campos Elíseos y el Louvre alineados en un mismo encuadre.',
+            heading: "¿Merece la pena subir los escalones?",
+            body: "Con silla de ruedas o carrito de bebé puedes disfrutar de la vista frontal desde la plaza. Si el paso está libre, sube unos escalones y gira hacia París. Busca a lo lejos el Arco de Triunfo en el eje histórico. Si hay vallas, sigue el recorrido peatonal señalizado.",
           },
           {
-            heading: 'La terraza (Le Toit) está cerrada desde 2023',
-            body: 'La terraza (Le Toit) está cerrada al público de forma permanente desde abril de 2023. No hay visitas de pago, ni exposiciones, ni acceso a la cima: no planees tu visita en torno a una subida, y centra la visita en el nivel del suelo.',
+            heading: "Ascensores desde el andén del RER A",
+            body: "Comprueba el ascensor de tu andén según el sentido del viaje y después el de «Salle d’échange – Parvis Sortie A», entre el vestíbulo y la plaza. La RATP los enumera por separado. Si alguno falla, consulta al personal antes de salir.",
+            label: "Consultar el estado de los ascensores de La Défense en la RATP",
+            target: "ratp",
           },
           {
-            heading: 'La explanada y el clúster de arquitectura moderna',
-            body: 'Alrededor de la Arche, la explanada permite llegar a pie al CNIT y al centro comercial Westfield Les Quatre Temps, así como a las torres emblemáticas de La Défense. Las comunas vecinas —Puteaux, Neuilly-sur-Seine, Courbevoie y Suresnes— prolongan agradablemente el paseo.',
-          },
-          {
-            heading: 'Mejor momento para las fotos',
-            body: 'Las primeras horas de la mañana y el anochecer ofrecen la luz más suave, y la fachada de mármol blanco brilla al atardecer. Entre semana la afluencia es más tranquila, ideal para fotos nítidas de la geometría y de la explanada.',
-          },
-          {
-            heading: 'Duración y consejos prácticos',
-            body: 'Cuenta de 30 a 60 minutos para el exterior y la explanada, y media jornada si añades la visita del clúster de arquitectura moderna. Lleva calzado cómodo; los aseos públicos y la mayoría de servicios se encuentran en el centro comercial vecino.',
+            heading: "Hasta dónde se puede llegar",
+            body: "La terraza de la azotea, Le Toit, está cerrada al público. Los ascensores panorámicos de las fotos antiguas servían para subir a la terraza. Ni los ascensores de la estación ni los vestíbulos de las oficinas dan acceso turístico a la azotea.",
+            label: "Cierre de la terraza y entradas",
+            target: "rooftop-closed",
           },
         ],
         faq: [
           {
-            q: '¿Hace falta billete para visitar La Grande Arche?',
-            a: 'No. El exterior, la explanada de La Défense y la plaza pública se visitan gratis. Como la terraza está cerrada desde abril de 2023, no hay ningún billete de cima que comprar.',
+            q: "¿Hace falta reservar?",
+            a: "Puedes ver el exterior desde la plaza pública gratis y sin reserva. El transporte se paga aparte.",
           },
           {
-            q: '¿Se puede entrar en La Grande Arche?',
-            a: 'Las dos alas albergan oficinas y no están abiertas al público; los visitantes admiran el edificio desde la plaza exterior y el marco central hueco, que enmarca el Arco de Triunfo y los Campos Elíseos a lo largo del eje histórico.',
+            q: "¿Puedo fotografiar el arco entero sin subir escaleras?",
+            a: "Sí. Busca un punto de la plaza desde el que se vean las dos esquinas inferiores, sin bloquear las salidas de la estación.",
           },
           {
-            q: '¿Se puede subir a la cima de La Grande Arche?',
-            a: 'No. La cima (Le Toit) está cerrada al público desde abril de 2023, y no se ofrece ninguna visita a la cima. La visita se hace a nivel del suelo y desde la explanada.',
+            q: "¿Qué ascensores debo consultar para volver?",
+            a: "Comprueba el que conecta la plaza con el vestíbulo y el del andén de salida. Es posible que vuelvas por otro andén.",
           },
           {
-            q: '¿Cuánto tiempo conviene prever para la visita?',
-            a: 'El exterior y la explanada requieren unos 30 a 60 minutos; cuenta media jornada si añades la visita del clúster de arquitectura moderna de La Défense.',
+            q: "¿La escalinata exterior lleva a la azotea?",
+            a: "No. Permite ver la plaza desde algo más arriba, pero no hay un recorrido público hasta la terraza.",
           },
           {
-            q: '¿Volverá a abrir la terraza?',
-            a: 'Ninguna reapertura de la terraza está anunciada en los canales oficiales. Infórmate en el ayuntamiento de Puteaux o en el departamento de Hauts-de-Seine para cualquier novedad.',
+            q: "¿Dónde bajo para visitar el Arco de Triunfo de los Campos Elíseos?",
+            a: "En Charles de Gaulle–Étoile. La Défense es la parada del arco cuadrado moderno. La línea 1 y el RER A pasan por ambas estaciones.",
+          },
+          {
+            q: "¿Qué puedo ver en media hora?",
+            a: "Empieza con la vista general, acércate para observar la cara inferior del arco y vuelve por el mismo camino. Si tienes que tomar un tren, localiza primero la entrada de la estación.",
           },
         ],
       },
@@ -634,11 +666,11 @@ export const TOPICS: Topic[] = [
 
 const BASE_URL = 'https://www.grandearcheparis.com';
 
-// Reverse lookup: slug -> { topic, locale }
+// Reverse lookup: locale/slug -> { topic, locale }
 const SLUG_INDEX: Record<string, { topic: Topic; locale: Locale }> = {};
 for (const topic of TOPICS) {
   for (const locale of Object.keys(topic.slugs) as Locale[]) {
-    SLUG_INDEX[topic.slugs[locale]] = { topic, locale };
+    SLUG_INDEX[`${locale}/${topic.slugs[locale]}`] = { topic, locale };
   }
 }
 
@@ -652,7 +684,7 @@ export function resolveTopic(
   locale: string,
   slug: string,
 ): { topic: Topic; locale: Locale } | null {
-  const hit = SLUG_INDEX[slug];
+  const hit = SLUG_INDEX[`${locale}/${slug}`];
   if (!hit) return null;
   if (hit.locale !== locale) return null;
   return hit;
